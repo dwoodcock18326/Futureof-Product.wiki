@@ -1,59 +1,59 @@
 # Auction Fundraising MVP
 
 ## Problem Description
-Nonprofits running fundraising auctions lack a modern, purpose-built tool that connects auction data to their donor management systems. They either use expensive, siloed auction platforms that require manual data re-entry into their CRM, or resort to paper bid sheets and spreadsheets — losing donor insights, checkout speed, and fundraising revenue. (49 words)
+The nonprofit auction market forces organizations into a false choice: all-in-one fundraising platforms where auction features are shallow afterthoughts (confusing guest UX, missing core bidding mechanics, live-event glitches), or dedicated auction tools that are powerful but operate as disconnected islands — siloed from the nonprofit's CRM, payments, and donor records. No modern auction product is both purpose-built for auction depth and designed to plug seamlessly into an existing nonprofit tech stack. (50 words)
 
 ## Overall Context
 
-**Strategic Priority:** Launch a standalone auction product extending Neon One's portfolio into event fundraising, serving any nonprofit regardless of CRM, with first-class Neon ecosystem data binding. (20 words) [See /company-priorities skill for current strategic priorities]
+**Strategic Priority:** Better Fundraising Outcomes — enable nonprofits to maximize auction revenue and capture every donor touchpoint, strengthening the fundraising programs that sustain their missions. (20 words) [See /company-priorities skill for current strategic priorities]
 
-**Job-to-be-Done:** Nonprofit event staff to address the problem of auction tools that trap fundraising data in silos disconnected from their donor records. (19 words)
+**Job-to-be-Done:** When nonprofit event staff run a fundraising auction, they need to maximize bids, close checkout efficiently, and ensure every donor interaction feeds back into their fundraising program — so the event builds lasting relationships, not just one-night revenue. (20 words)
 
-A standalone auction platform built on microservices architecture, authenticated through Neon One SSO, with data interoperability mechanisms that enable CRM sync — optimized for Neon products but available to any nonprofit. (28 words)
+Nonprofits running auction fundraisers face a market where no tool delivers both the auction-specific depth needed to maximize event-night revenue and the connectivity needed to turn auction donors into long-term supporters. The result: money left on the table, donor relationships that start and end in a single evening, and staff time consumed by manual workarounds. (50 words)
 
 ## Opportunity by Stakeholder
 
 | Stakeholder | Opportunity |
 |---|---|
-| **Neon One** | Enter the $400M+ nonprofit auction market with a standalone product that drives net-new revenue, expands the Neon ecosystem, and creates a CRM acquisition funnel. (20 words) |
-| **Nonprofit Leadership** | Access a modern auction tool that flows data into their existing CRM — reducing software silos, manual reconciliation, and total cost of ownership. (20 words) |
-| **Nonprofit Staff** | Run an auction with a purpose-built tool where data automatically transfers to their donor management system instead of living in a disconnected spreadsheet or platform. (20 words) |
+| **Neon One** | Fill a validated market gap — no competitor offers both auction-specific depth and seamless tech stack integration — creating a new product line and CRM acquisition funnel. (20 words) |
+| **Nonprofit Leadership** | Access a purpose-built auction tool that plugs into their existing tech stack, eliminating the false choice between depth and connectivity. (18 words) |
+| **Nonprofit Staff** | Run auctions with a tool designed specifically for auction workflows — not a donation form with bidding bolted on — where data flows to their systems automatically. (20 words) |
 
 ## User Scenarios
 
 | # | User Role | Use Case | Desired Outcome | Why it Matters | Core Need |
 |---|---|---|---|---|---|
-| 1 | Ezra (Events Coordinator) | Create and configure a silent auction for a fundraising gala | Auction items, bidding rules, and event details are set up in a dedicated tool designed for auction workflows | Ezra currently juggles 2-3 systems per event; existing tools are either enterprise-priced ($800-$3,000/yr) or lack auction-specific workflows. 50% of auction-holding nonprofits use no dedicated software at all | I need to create an auction catalog with items, starting bids, increments, FMV, categories, and images in a tool purpose-built for nonprofit auctions so that setup is fast and I don't have to adapt generic event software. |
-| 2 | Ezra (Events Coordinator) | Manage night-of checkout and payment collection | All winning bids are settled with payment status tracked per bidder, and the data is ready to transfer to the CRM | Checkout chaos — long lines, missed bids, wrong totals — is the #1 operational pain point at auction events; post-event data entry into the CRM compounds the problem | I need to view each bidder's winning items, process payment, and mark items as paid/collected so that checkout is fast and accurate without manual tallying or post-event data re-entry. |
-| 3 | Donna (Development Director) | Access auction donor data in her CRM after the event | Auction purchases, donor amounts, and FMV-adjusted tax-deductible values are available in constituent records via data transfer | When auction data lives in a disconnected tool, Development loses visibility into donor generosity signals; 70% of surveyed nonprofits rated CRM integration as the "Most Important" factor in choosing an auction tool | I need auction transaction data — including item purchased, amount paid, and tax-deductible amount — to transfer into my CRM constituent records so that I have a complete giving history for stewardship. |
-| 4 | Smitha (Executive Director, Small Org) | Evaluate auction fundraising performance | A dashboard shows total raised, items sold, average bid, and goal progress within the auction platform | Small orgs (71% under $1M revenue) can't afford multiple platforms; Smitha needs clear reporting to justify the event to her Board | I need an auction summary report showing revenue, sell-through rate, and top items so that I can report event ROI to my Board without manually compiling data. |
-| 5 | Daniela (Donor, One-Time) | Browse and bid on auction items from her phone | Find items, place bids, receive outbid notifications, and pay — all from a mobile browser without downloading an app | Self-service mobile bidding is table stakes — every competitor (GiveButter, QGiv, Zeffy) offers it; 77 surveyed orgs run auctions with no software at all, meaning their donors can't bid digitally | I need to browse the auction catalog, place bids, and get notified when outbid from my phone's browser so that I can participate without finding a volunteer or downloading an app. |
-| 6 | Alex (Participant) | Check auction status and pay invoice at end of event | See what I've won, review my invoice, and pay from my phone without waiting in a checkout line | Long checkout lines cause donors to leave without paying; mobile self-checkout directly improves collection rates | I need to view my winning items and pay my invoice from my phone so that I can check out on my own time without standing in line. |
-| 7 | Stella (System Administrator) | Configure auction settings, permissions, and data transfer | Control which staff can manage items, process payments, and view reports; configure how auction data flows to the CRM | Auction events involve volunteers and temporary staff who need scoped access; data transfer configuration must be set up correctly to avoid sync failures | I need to assign auction-specific permissions to staff and configure CRM data binding settings so that the right people have the right access and our donor records stay accurate. |
-| 8 | Stella (System Administrator) | Connect the auction platform to the org's CRM | Auction contacts and transactions transfer to CRM constituent records — with a streamlined path for Neon CRM and a general mechanism for other CRMs | 70% rated CRM integration as #1 priority; Neon One customers get a first-class experience while the platform remains viable for non-Neon nonprofits | I need to configure data transfer from the auction platform to my CRM so that donor records are updated without manual export/import — and if I'm on Neon CRM, that process should be easier than the general path. |
+| 1 | Ezra (Events Coordinator) | Set up a silent auction for an annual gala | Auction catalog with items, bidding rules, and event details configured in under 30 minutes without training videos or vendor support | Setup complexity is the #1 complaint across all competitors: OneCause backend is "counterintuitive" (~$5K to get operational, G2). Handbid requires "hours of prep" and is "not intuitive" (G2). QGiv has a "steep learning curve" (G2). 50% of auction-holding nonprofits use no software at all — complexity is a barrier to entry | I need to create an auction catalog with items, starting bids, increments, FMV, categories, and images in a tool that's fast to set up without extensive training so that I can run an auction without being a power user. |
+| 2 | Ezra (Events Coordinator) | Run checkout at end of event without chaos | All winning bids settled with payment status tracked per bidder; no manual tallying, no long lines, no lost bids | QGiv G2 review: "glitches resulted in long lines, lost bids, upset attendees, and frustrated staff" (~400 registrants). OneCause: "glitches popping up at crucial moments" (G2). Handbid: system lag "during and after auctions" (G2). Event-night reliability is the highest-stakes failure mode in this market | I need to view each bidder's winning items, process payment, and mark items as collected so that checkout is fast, accurate, and reliable — even under load. |
+| 3 | Ezra (Events Coordinator) | Transfer auction data to the org's CRM after the event | Auction contacts, transactions, and FMV-adjusted tax-deductible values land in CRM constituent records without manual export/import | Handbid's Salesforce sync runs on 30-min delay intervals; its Bloomerang sync doesn't link transactions to invoices (Handbid docs). OneCause has no CRM integration beyond Salesforce (G2). QGiv/Bloomerang integration is "still pretty clunky" despite being the same company (G2). 70% of surveyed nonprofits rated CRM integration as "Most Important" (Neon One survey, n=234) | I need auction data to transfer to my CRM so donor records are complete — and if I'm on Neon CRM, that process should be easier than the general path. |
+| 4 | Donna (Development Director) | Review post-event auction donor data for stewardship | Auction purchases and giving amounts are visible on constituent records alongside other fundraising activity | When auction data lives in a disconnected tool, Development loses visibility into donor generosity signals. OneCause users "must create manual workarounds to sync donor data" (G2). Handbid users flag "manual data transfers between Handbid and external accounting tools can be time-consuming and error-prone" (G2) | I need auction transaction data — including item purchased, amount paid, and tax-deductible amount — available in my CRM so that I have a complete giving history for stewardship. |
+| 5 | Smitha (Executive Director, Small Org) | Run a professional auction at an accessible price point | A modern mobile bidding experience without enterprise pricing or hidden fees | OneCause: no published pricing, 5% platform fee + 4.35% processing (G2/Paybee). Handbid: $1,396-$2,999/yr with 3.5% + $0.30 processing and surprise item-limit charges (G2). 48% of surveyed nonprofits spend <$500/yr on auction software. 71% have total revenue under $1M. 50% of auction-holding orgs use no software — price/complexity is a barrier | I need to run a professional auction without spending $800-$3,000/yr on enterprise software so that the event ROI justifies the investment for my Board. |
+| 6 | Daniela (Donor, One-Time) | Browse and bid on auction items from her phone | Find items, place bids, receive outbid notifications, and pay — all from a mobile browser without confusion or friction | Bidder-side UX is broken across competitors: QGiv auction participation is "confusing for some" guests (G2). Handbid: "phone version requires guests to realize where/when to swipe" (G2); 25% guest login failure rate reported by one org. GiveButter: small navigation arrows cause bidders to miss items (G2). Self-service mobile bidding is table stakes, but no one does it frictionlessly | I need to browse the catalog, place bids, and get notified when outbid from my phone's browser so that I can participate without confusion, login issues, or needing to download an app. |
+| 7 | Alex (Participant) | Check auction status and pay invoice at end of event | See what I've won, review my invoice, and pay from my phone without waiting in a checkout line | Long checkout lines cause donors to leave without paying; mobile self-checkout directly improves collection rates. The CFF transcript describes "people were spending hours at the end of the night" as the original pain that drove them to build their own tool | I need to view my winning items and pay my invoice from my phone so that I can check out on my own time without standing in line. |
+| 8 | Stella (System Administrator) | Configure auction permissions and CRM data transfer | Control which staff can manage items, process payments, and view reports; configure how auction data flows to the CRM | OneCause's admin permissions are powerful but "counterintuitive" (G2). Handbid: "building segments and lists is clunky" (G2). Data transfer configuration must be straightforward — current tools either offer no integration or require deep technical setup | I need to assign auction-specific permissions to staff and configure CRM data binding so that the right people have the right access and our donor records stay accurate — without needing a developer. |
 
 ## Acceptance Criteria
 
 > Scope these to the MVP. If a requirement isn't needed for the core problem to be solved, move it to Out of Scope / Future Scope.
 
 ### Design
-* Are there specific product-led growth needs? Yes — the bidder-facing auction catalog must be accessible via a public URL (no login required to browse; registration required to bid). The standalone product must have its own admin interface for auction management, discoverable post-SSO login. For Neon ecosystem customers, the product should be accessible from within the Neon One product suite navigation.
-* Are there specific use cases that must be handled in a specific way? Yes — Use Case #5 (mobile bidding) must work entirely in a mobile browser without app download. Use Case #2 (checkout) must support both admin-driven checkout and bidder self-checkout. Use Case #8 (CRM connection) must provide a differentiated, streamlined experience for Neon CRM customers vs. a general-purpose data transfer mechanism for other CRMs.
-* Are there specific mobile responsive requirements? Yes — the bidder-facing experience (catalog browsing, bidding, invoice payment) must be fully responsive and optimized for mobile. The admin experience (item management, checkout, reporting) must work on tablet and desktop.
+* Are there specific product-led growth needs? Yes — the bidder-facing auction catalog must be accessible via a public URL (no login required to browse; registration required to bid). The standalone product must have its own admin interface, discoverable post-SSO login. For Neon ecosystem customers, the product should be accessible from within the Neon One product suite navigation. The setup experience must be completable in under 30 minutes without training — this is a direct competitive differentiator against OneCause and Handbid's steep learning curves.
+* Are there specific use cases that must be handled in a specific way? Yes — Use Case #6 (mobile bidding) must work entirely in a mobile browser without app download, with clear navigation that avoids the discoverability issues seen in Handbid and GiveButter. Use Case #2 (checkout) must support both admin-driven checkout and bidder self-checkout. Use Case #3 (CRM data transfer) must provide a differentiated, streamlined experience for Neon CRM customers vs. a general-purpose mechanism for other CRMs.
+* Are there specific mobile responsive requirements? Yes — the bidder-facing experience (catalog browsing, bidding, invoice payment) must be fully responsive and optimized for mobile with intuitive navigation. The admin experience (item management, checkout, reporting) must work on tablet and desktop.
 
 ### Technical, Compliance, and Performance
-* Are there specific payment solution needs? Yes — checkout must support credit/debit card payments. Payment processing architecture should be designed as a composable service. Donor-covered fees option should be available at checkout. [NEEDS PM INPUT: Is Neon Pay the required processor, or does the standalone model require payment processor flexibility?]
-* Are there any compliance requirements? Yes — Fair Market Value (FMV) must be tracked per item and tax-deductible amounts (bid minus FMV) must be calculated and displayed on receipts per IRS requirements (rated Critical by 19 UserVoice supporters). ADA/WCAG compliance for the bidder-facing experience. GDPR-compliant data handling for bidder PII.
-* Are there any performance requirements? Yes — bid placement must confirm in under 2 seconds. Outbid notifications must deliver within 30 seconds. The catalog must load in under 3 seconds on a 4G mobile connection with up to 200 items.
-* Are there any specific partnership/integration requirements? Yes — the platform must provide data interoperability mechanisms that allow auction data (contacts, transactions, item details) to transfer to external CRM systems. A first-class, streamlined integration for Neon CRM products should provide a differentiated experience (e.g., pre-built mapping, one-click setup). A general-purpose mechanism (e.g., API, webhooks, structured export) must exist for non-Neon CRMs. Architecture team defines the specific mechanism; this sub-goal specifies the requirement that data must be transferable. Additionally, the AI service is a separate microservice that the auction platform can consume (e.g., item description generation) — the interface must be designed for composability.
+* Are there specific payment solution needs? Yes — checkout must support credit/debit card payments. Payment processing architecture should be designed as a composable service. Donor-covered fees option should be available at checkout. Pricing/fee transparency is critical — OneCause and Handbid lose trust through opaque pricing and surprise fees (G2). [NEEDS PM INPUT: Is Neon Pay the required processor, or does the standalone model require payment processor flexibility?]
+* Are there any compliance requirements? Yes — Fair Market Value (FMV) must be tracked per item and tax-deductible amounts (bid minus FMV) must be calculated and displayed on receipts per IRS requirements (rated Critical by 19 UserVoice supporters). GiveButter does not collect sales tax on auction items, making orgs liable — we must not repeat this gap. ADA/WCAG compliance for the bidder-facing experience. GDPR-compliant data handling for bidder PII.
+* Are there any performance requirements? Yes — bid placement must confirm in under 2 seconds. Outbid notifications must deliver within 30 seconds. The catalog must load in under 3 seconds on a 4G mobile connection with up to 200 items. Event-night reliability is non-negotiable — competitors lose customers over live-event failures (QGiv: "long lines, lost bids, upset attendees"; Handbid: WiFi-dependent lag under load).
+* Are there any specific partnership/integration requirements? Yes — the platform must provide data interoperability mechanisms that allow auction data (contacts, transactions, item details) to transfer to external CRM systems. A first-class, streamlined integration for Neon CRM products should provide a differentiated experience (e.g., pre-built mapping, one-click setup). A general-purpose mechanism (e.g., API, webhooks, structured export) must exist for non-Neon CRMs. Architecture team defines the specific mechanism; this sub-goal specifies the requirement that data must be transferable. The AI service is a separate microservice that the auction platform can consume — the interface must be designed for composability.
 * Is this behind a feature flag? Yes (Level 2/3 by default).
 * Is this part of BETA? Yes — initial release as Beta to gather feedback from early adopters before GA.
 
 ### Architecture
-* **Standalone application** — not embedded within Neon Fundraise or any existing Neon product. Own admin interface, own data store, own URL.
+* **Standalone application** — not embedded within Neon Fundraise or any existing Neon product. Own admin interface, own data store, own URL. This is the "a la carte" model that doesn't exist in the market today.
 * **Microservices architecture** — auction core, payment processing, notifications, AI services, and data sync are separate, composable services. Each service can evolve independently.
 * **Neon One SSO** — authentication through existing Neon One identity infrastructure. Users log in with their Neon One credentials.
-* **Data interoperability** — the platform must expose mechanisms for data to flow to external systems. The specific mechanism (API, webhooks, event bus, etc.) is an architecture team decision, but the sub-goal requires: (a) a first-class Neon CRM data binding that is easier/faster to configure than the general path, and (b) a general-purpose mechanism that enables any CRM to receive auction data.
+* **Data interoperability** — the platform must expose mechanisms for data to flow to external systems. The specific mechanism (API, webhooks, event bus, etc.) is an architecture team decision, but the sub-goal requires: (a) a first-class Neon CRM data binding that is easier/faster to configure than the general path, and (b) a general-purpose mechanism that enables any CRM to receive auction data. This two-tier model is the core differentiator — no competitor offers both auction depth and seamless multi-CRM connectivity.
 * **AI service consumption** — the platform must be designed to consume external AI services (e.g., item description generation, image processing) via a defined service interface, not tightly coupled to a specific AI provider.
 
 ## AI Evaluation
@@ -62,99 +62,161 @@ A standalone auction platform built on microservices architecture, authenticated
 ## Out of Scope / Future Scope
 
 * **Live paddle auctions** — operator-driven bid entry for in-room live auctions (MVP covers silent auction only)
-* **Native mobile app** — iOS/Android app for bidders (MVP uses mobile web)
+* **Popcorn / extended bidding** — anti-sniping timer extensions on last-second bids (standard in Handbid, OneCause, ClickBid; GiveButter's 3-year gap here is a cautionary tale — strong v2 revenue driver)
+* **Native mobile app** — iOS/Android app for bidders (MVP uses mobile web; Handbid's native app is their moat but adds significant build cost)
 * **Proxy/auto-bidding (max bid)** — automated bidding up to a bidder-set maximum
 * **Raffle/drawing management** — lottery-style ticket sales and winner selection (32 UserVoice supporters — strong v2 candidate)
-* **Fund-a-Need / Paddle Raise** — donation appeals during live events
+* **Fund-a-Need / Paddle Raise** — donation appeals during live events (QGiv is the only all-in-one with this built in)
 * **Live streaming / hybrid auctions** — remote attendees watching and bidding on a live stream
 * **QR code bidding** — scan-to-bid from printed display sheets
 * **iPad kiosk mode** — dedicated kiosk interface for on-site self-service bidding
 * **Multi-org federation** — parent/child org structure for chapters (e.g., CFF model from Handbid demo)
 * **Scheduled auction open/close** — automatic status transitions at preset times
-* **Extended bidding** — anti-sniping timer extensions on last-second bids
 * **Item-level staggered close** — categories or items closing at different times
 * **Split payments across bidders** — dividing a single item's cost across multiple winners
 * **Recurring donations from auction flow** — converting auction donors to sustaining givers
 * **Peer-to-peer fundraising integration** — connecting auctions to P2P campaigns (ranked least important in survey)
-* **AI-powered item descriptions** — AI service exists separately; consuming it for item descriptions is a v2 feature that demonstrates composability
+* **AI-powered item descriptions** — AI service exists separately; consuming it for item descriptions is a v2 feature that demonstrates composability (OneCause recently launched AI lot descriptions)
 * **Wealth screening integration** — surfacing donor capacity data alongside bidder profiles
 * **Sponsorship tiers on auction pages** — displaying sponsor logos by giving level
 * **Guest list / seating management** — table assignments and guest check-in
 * **SMS/text message bidding** — bid via text message short codes
-* **White-label / custom domain** — fully branded auction experience under org's domain
+* **White-label / custom domain** — fully branded auction experience under org's domain (Handbid and OneCause both offer this for enterprise clients)
 * **Offline functionality** — bidding without internet connectivity
 * **Buy-It-Now** — fixed-price instant purchase option on auction items
-* **Ticketing integration** — selling event tickets through the auction platform (existing Neon Fundraise capability)
+* **Ticketing integration** — selling event tickets through the auction platform
 * **Non-Neon CRM pre-built connectors** — specific integrations for Salesforce, Bloomerang, etc. (general-purpose mechanism in MVP; specific connectors post-MVP)
 * **Embeddable auction widget** — embedding auction catalog on external websites
+* **Gamification** — leaderboards, thermometers, countdown timers (Handbid's strength; engagement driver for v2)
 
 ## Analytics and Tracking Requirements
 
 | Data Points to Track | Purpose / Intent | Tracking Mechanism |
 |---|---|---|
 | New auction accounts created (total, by week) | Measure product adoption and growth trajectory | SQL + Dashboard |
-| Auction creation funnel: start setup > add first item > add 5+ items > publish auction | Identify where admins drop off during auction setup | Pendo funnel |
+| Auction creation funnel: start setup > add first item > add 5+ items > publish auction | Identify where admins drop off during setup; benchmark against competitor complaint that setup takes "hours" | Pendo funnel |
+| Time from account creation to first published auction | Measure time-to-value; target <30 min is a direct competitive differentiator | SQL Query |
 | Number of auction items per event (avg, median, max) | Understand catalog complexity and whether limits are hit | SQL Query |
-| Bidder registration conversion: view catalog > register > place first bid | Measure bidder activation and friction points | Pendo funnel |
+| Bidder registration conversion: view catalog > register > place first bid | Measure bidder activation; benchmark against Handbid's 25% guest login failure rate | Pendo funnel |
 | Bids per auction (total), bids per item (avg), bids per bidder (avg) | Measure bidding engagement depth | SQL Query |
 | Outbid notification > return bid rate | Measure notification effectiveness as re-engagement driver | Pendo + SQL |
-| Checkout completion rate: invoice generated > payment initiated > payment completed | Measure collection funnel and identify checkout friction | Pendo funnel + Payment Service |
+| Checkout completion rate: invoice generated > payment initiated > payment completed | Measure collection funnel; benchmark against event-night failure complaints across competitors | Pendo funnel + Payment Service |
 | Revenue per auction (avg, median) | Benchmark auction performance and product value | SQL Query + Scheduled Report |
 | CRM data transfer configured (yes/no), by CRM type | Measure integration adoption and Neon CRM vs. other CRM split | SQL + Dashboard |
-| CRM data transfer success rate: records sent, records matched, records failed | Ensure data interoperability is working reliably | SQL Query + Dashboard |
-| Support ticket volume for auction-related issues | Monitor usability and identify common pain points | Zendesk |
-| Time from account creation to first published auction | Measure time-to-value for the admin experience | SQL Query |
+| CRM data transfer success rate: records sent, records matched, records failed | Ensure data interoperability is reliable; benchmark against Handbid's 30-min sync delay and QGiv's "clunky" integration | SQL Query + Dashboard |
+| Support ticket volume for auction-related issues | Monitor usability; target lower per-auction ticket rate than competitors | Zendesk |
 | % of auction customers who are also Neon CRM customers | Measure ecosystem cross-sell and standalone adoption mix | SQL Query |
-| % of auction customers who previously used a third-party auction tool | Measure competitive displacement | SQL Query + Survey |
+| % of auction customers who previously used a third-party auction tool | Measure competitive displacement vs. greenfield adoption | SQL Query + Survey |
+| Event-night error rate: bid failures, payment failures, notification failures during active auctions | Measure live-event reliability — the highest-stakes quality metric | SQL + Alerting Dashboard |
 
 ## Success Metrics
 
 | Element | Definition |
 |---|---|
-| **Primary Outcome Metric** | **New Active Customers**: Number of nonprofits that create and publish at least one auction within the first 6 months of GA. Measures whether the standalone product achieves market traction as a net-new Neon One offering. |
-| **Proxy Metrics** | 1. **Auction Publish Rate**: % of accounts that create an auction and successfully publish it (leading indicator of setup usability and time-to-value). 2. **Checkout Completion Rate**: % of winning-bid invoices that are paid within 7 days of auction close (leading indicator of operational value — does the tool work on event night?). 3. **CRM Data Transfer Adoption**: % of auction customers who configure CRM data transfer (leading indicator of integration value — the #1 differentiator). |
-| **Counter-Metric** | **Support Ticket Rate**: Auction-related support tickets per auction created. Prevents gaming adoption by ensuring the product is usable without heavy support burden. |
-| **Baseline / Target** | Baseline: 0 (new standalone product). Target: 200 nonprofits publish at least one auction within 6 months of GA. Auction Publish Rate target: 70% (accounts that start setup should finish). Checkout Completion Rate target: 85%. CRM Data Transfer Adoption target: 60% (with 80%+ among Neon CRM customers). |
+| **Primary Outcome Metric** | **New Active Customers**: Number of nonprofits that create and publish at least one auction within the first 6 months of GA. Measures whether the standalone product achieves market traction by filling the gap between all-in-one platforms and siloed auction tools. |
+| **Proxy Metrics** | 1. **Auction Publish Rate**: % of accounts that create an auction and successfully publish it. Leading indicator of setup usability — directly addresses the #1 competitor complaint (setup complexity). Target: 70%. 2. **Checkout Completion Rate**: % of winning-bid invoices paid within 7 days of auction close. Leading indicator of event-night reliability — directly addresses the highest-stakes competitor failure mode. Target: 85%. 3. **CRM Data Transfer Adoption**: % of auction customers who configure CRM data transfer. Leading indicator of whether the "seamless integration" differentiator resonates. Target: 60% overall, 80%+ among Neon CRM customers. |
+| **Counter-Metric** | **Support Ticket Rate**: Auction-related support tickets per auction created. Prevents gaming adoption by ensuring the product is usable without heavy support — OneCause's steep learning curve and Handbid's setup complexity generate high support load. |
+| **Baseline / Target** | Baseline: 0 (new standalone product). Target: 200 nonprofits publish at least one auction within 6 months of GA. |
 | **Data Source** | Pendo (feature usage, funnels), SQL (auction data, CRM sync), Payment Service (payment completion), Zendesk (support tickets) |
-| **Target Assumptions** | 66% of surveyed Neon customers (234 respondents) run auctions. 50% of those use no dedicated software — a large greenfield audience. 64% of current auction software users said they'd likely switch to a Neon-native tool. The standalone model expands the addressable market beyond Neon CRM customers. At $795-$2,295/yr (ClickBid pricing), even modest adoption generates meaningful revenue. The $427K combined MRR across UserVoice auction suggestions from existing Neon customers alone indicates strong demand, before counting non-Neon nonprofits. |
-| **Why These Proxies?** | New Active Customers measures market entry success for a standalone product. Auction Publish Rate measures whether the setup experience is good enough to complete — critical for a product that must stand on its own. Checkout Completion measures event-night success. CRM Data Transfer Adoption measures whether the core differentiator (data interoperability) resonates, and the Neon CRM vs. general split reveals ecosystem value. |
+| **Target Assumptions** | 66% of surveyed Neon customers (n=234) run auctions. 50% of those use no dedicated software — a large greenfield audience priced/complexitied out of current tools. 64% of current auction software users said they'd switch to a Neon-offered tool. The standalone model expands the addressable market beyond Neon CRM customers. At $795-$2,295/yr (ClickBid pricing), even modest adoption generates meaningful revenue. $427K combined MRR across UserVoice auction suggestions from existing Neon customers alone. The Bonterra/OneCause acquisition (Oct 2025) is consolidating the market toward all-in-ones, widening the gap for a modular, integration-first alternative. |
+| **Why These Proxies?** | Auction Publish Rate measures whether we've solved the #1 competitor pain (setup complexity). Checkout Completion Rate measures whether we've solved the highest-stakes failure mode (event-night reliability). CRM Data Transfer Adoption measures whether our core differentiator (seamless tech stack integration) resonates. Together, these three proxies map directly to the three market failures this product addresses. |
 | **Review Date** | 90 days post-GA launch, then monthly |
 
 ## Assumptions
-* We believe a standalone auction product — not embedded in Neon Fundraise — can attract nonprofits regardless of their CRM because the core value (modern auction tool + data interoperability) is CRM-agnostic. We will know we are right if at least 20% of Beta users are non-Neon CRM customers.
-* We believe a first-class Neon CRM data binding (easier setup than the general path) will drive Neon ecosystem adoption without limiting the product's standalone viability. We will know we are right if CRM Data Transfer Adoption among Neon CRM customers exceeds 80% while non-Neon customer acquisition still grows month-over-month.
+* We believe the market gap between "shallow all-in-one auction features" and "powerful-but-siloed dedicated tools" is real and large enough to support a new product. We will know we are right if 200 nonprofits publish an auction within 6 months of GA, with at least 20% being non-Neon CRM customers.
+* We believe setup simplicity is a stronger competitive differentiator than feature depth for MVP. We will know we are right if Auction Publish Rate exceeds 70% (meaning most orgs that start setup finish it) and time-to-first-published-auction averages under 30 minutes.
 * We believe silent auction is the right MVP scope (vs. live paddle auction) because silent auctions are the most common format at nonprofit galas and can run with self-service bidding. We will know we are right if fewer than 20% of Beta feedback requests specifically require live paddle auction support to adopt.
-* We believe self-service mobile web bidding (no app download) is sufficient for MVP. We will know we are right if bidder registration-to-first-bid conversion exceeds 50% on mobile browsers.
-* We believe a microservices architecture with composable services (payment, notifications, AI, data sync) is the right foundation even though it adds upfront complexity, because it enables independent service evolution and third-party system binding. We will know we are right if the architecture team can deliver MVP within the target timeline without the microservices boundaries creating blocking dependencies.
+* We believe self-service mobile web bidding (no app download) is sufficient for MVP. Handbid's native app is their moat, but it also creates guest login friction (25% failure rate reported). We will know we are right if bidder registration-to-first-bid conversion exceeds 50% on mobile browsers.
+* We believe a first-class Neon CRM data binding (easier setup than the general path) will drive Neon ecosystem adoption without limiting the product's standalone viability. We will know we are right if CRM Data Transfer Adoption among Neon CRM customers exceeds 80% while non-Neon customer acquisition still grows month-over-month.
+* We believe event-night reliability is a table-stakes differentiator, not a feature. Competitors lose customers over live-event failures. We will know we are right if event-night error rate stays below 1% during Beta events.
 * We believe Neon One SSO is sufficient for admin authentication without limiting the product's ability to serve non-Neon customers. We will know we are right if non-Neon customers can create an SSO account and publish an auction without friction (measured by signup-to-publish conversion rate).
+* We believe the Bonterra/OneCause acquisition (Oct 2025) and Bloomerang/QGiv acquisition (2024) are consolidating the market toward all-in-ones, which widens the gap for a modular alternative. We will know we are right if competitive displacement (customers switching from OneCause/QGiv) appears in Beta recruitment.
 
 ## Questions
 1. **Architecture**: What is the preferred microservices communication pattern — REST APIs, event bus (e.g., Kafka/SQS), or a combination? This determines how the auction service, payment service, notification service, and data sync service interact.
 2. **Architecture**: For CRM data transfer, what is the recommended approach for the first-class Neon CRM binding vs. the general-purpose mechanism? Options include: direct database writes, internal API, shared event bus for Neon; and REST API / webhooks / structured CSV export for general.
 3. **Architecture**: How does the AI service interface work? Does the auction platform call an AI gateway, or does each AI capability (descriptions, image processing) have its own endpoint?
 4. **Engineering**: What are the Neon One SSO constraints for non-Neon customers? Can someone who doesn't use Neon CRM create a Neon One SSO account just for the auction product?
-5. **Engineering**: What is the expected load profile for a 200-item auction with 300 concurrent bidders? Do we need WebSocket infrastructure for real-time bid updates, or is polling sufficient for MVP?
-6. **Design**: How should the standalone product relate visually to the Neon ecosystem? Same design system, or its own identity that signals "works with Neon but also works independently"?
-7. **Design**: How should outbid notifications be delivered in the MVP — email only, or email + in-app? SMS adds cost and complexity but is the industry standard.
-8. **Product Marketing**: Should this be branded as "Neon Auctions" (standalone product name) or something that signals both independence and ecosystem membership?
-9. **Data/Analytics**: Do we have baseline data on how many current Neon customers also use ClickBid, OneCause, or other auction tools? Can we identify them for Beta recruitment?
-10. **Legal/Compliance**: Are there state-specific regulations for online auction fundraising that we need to account for in MVP?
-11. **Payment**: Is Neon Pay the required payment processor for the standalone product, or does the microservices model require payment processor flexibility (Stripe, etc.) to serve non-Neon customers?
+5. **Engineering**: What is the expected load profile for a 200-item auction with 300 concurrent bidders? Do we need WebSocket infrastructure for real-time bid updates, or is polling sufficient for MVP? Event-night reliability failures are the #1 reputational risk in this market.
+6. **Design**: The #1 complaint across all competitors is setup complexity. How do we design the admin setup flow to be completable in <30 minutes by a nonprofit staffer running 1-2 auctions/year with no training?
+7. **Design**: Bidder-side UX is broken across competitors (confusing navigation, login failures, discoverability issues). What are the specific UX principles for the bidder experience that avoid these traps?
+8. **Design**: How should outbid notifications be delivered in the MVP — email only, or email + in-app? SMS adds cost and complexity but is the industry standard (Handbid, OneCause, QGiv all offer it).
+9. **Product Marketing**: Should this be branded as "Neon Auctions" (standalone product name) or something that signals both independence and ecosystem membership? The market positioning is "modular auction tool that plugs into your stack" — the name should reinforce this.
+10. **Data/Analytics**: Do we have baseline data on how many current Neon customers also use ClickBid, OneCause, or other auction tools? Can we identify them for Beta recruitment — especially those affected by the Bonterra/OneCause acquisition?
+11. **Legal/Compliance**: Are there state-specific regulations for online auction fundraising? GiveButter's failure to collect sales tax on auction items creates IRS liability for orgs — we must understand the compliance landscape.
+12. **Payment**: Is Neon Pay the required payment processor for the standalone product, or does the microservices model require payment processor flexibility (Stripe, etc.) to serve non-Neon customers? OneCause's opaque pricing and Handbid's surprise fees are major trust-breakers — our pricing/fee model must be transparent.
 
 ## Resources
 * **Research:** Auctions + CRM Survey (234 responses, C:/Users/daniel.woodcock/Downloads/Auctions + CRM Survey (Responses).xlsx), Auction Requirements and Comparisons (C:/Users/daniel.woodcock/Downloads/Auction Requirements and Comparisons.xlsx), Handbid/CFF demo transcript (C:/Users/daniel.woodcock/Documents/transcript for auctions.txt), Competitive analysis (C:/Users/daniel.woodcock/Projects/nonprofit-auction/COMPETITIVE-ANALYSIS.md)
 * **UserVoice:** Suggestion #45664921 (38 supporters, $191K MRR), #46947142 Raffle Tickets (32 supporters, $159K MRR), #46806847 FMV Fields (19 supporters, closed), #45537637 Import Auction Sales (12 supporters, $51K MRR), #49424909 OneCause Integration (4 supporters, $24K MRR)
-* **Prototype:** AuctionKit (C:/Users/daniel.woodcock/Projects/nonprofit-auction/) — functional Vue 3 prototype demonstrating item management, bidding, checkout, and reporting workflows. Informs UX patterns and feature scope but is not the production architecture.
+* **Competitive G2 Reviews:** QGiv/Bloomerang Fundraising (G2, Capterra, SoftwareConnect), GiveButter (G2, Canny feature board, Capterra), OneCause (G2, Capterra, TrustRadius, Software Advice), Handbid (G2, Capterra, GetApp). Key competitor review themes synthesized in Competitive Evidence Appendix below.
+* **Market Landscape:** Nonprofit fundraising software market growing at 7.9% CAGR ($4.56B to $7.24B by 2031). Auction segment growing at ~10.4% CAGR. Market consolidating: Bonterra acquired OneCause (Oct 2025), Bloomerang acquired QGiv (2024). Soapbox Engage is Salesforce-only modular auction tool. No multi-CRM modular auction product exists.
+* **Prototype:** AuctionKit (C:/Users/daniel.woodcock/Projects/nonprofit-auction/) — functional Vue 3 prototype demonstrating item management, bidding, checkout, and reporting workflows. Informs UX patterns but is not the production architecture.
 * **Partner Contact Information:** [NEEDS PM INPUT]
 * **Flow Diagrams:** [NEEDS PM INPUT]
+
+## Competitive Evidence Appendix
+
+### Market Structure: The False Choice
+
+| Dimension | All-in-One Platforms (GiveButter, Zeffy, Bloomerang/QGiv, Bonterra/OneCause) | Dedicated Auction Tools (Handbid, ClickBid, Auctria, 32Auctions) |
+|---|---|---|
+| **Auction depth** | Shallow — auctions added as a feature, not the core product | Deep — purpose-built for auction workflows |
+| **Tech stack fit** | Must adopt the whole platform to access auction features | Siloed — limited/broken CRM integration |
+| **Setup** | Varies (GiveButter easy, QGiv/OneCause steep learning curve) | Consistently complex (Handbid: "hours of prep"; OneCause: ~$5K to get operational) |
+| **Bidder UX** | Mixed (GiveButter: navigation issues; QGiv: "confusing for guests") | Mixed (Handbid: native app is strong but 25% login failures; OneCause: web-only) |
+| **Event-night reliability** | Problematic (QGiv: "long lines, lost bids, upset attendees") | Problematic (Handbid: WiFi-dependent lag; OneCause: display glitches) |
+| **CRM integration** | Native if you adopt their CRM; clunky if acquired (QGiv+Bloomerang) | Shallow (Handbid: 30-min Salesforce delay; OneCause: Salesforce only) |
+| **Pricing** | Free (GiveButter/Zeffy tip model) to $259/mo add-on (QGiv) | $795-$2,999/yr + 3.5-5% processing + surprise fees |
+
+### Competitor-Specific Vulnerabilities
+
+**QGiv/Bloomerang Fundraising:**
+- Guest-facing auction UX is "confusing" (G2)
+- Live-event glitches at ~400-person events (G2)
+- Bloomerang CRM integration is "still pretty clunky" despite same-company acquisition (G2)
+- Auction features were "a later introduction" — not auction-first (SoftwareConnect)
+- $259/mo auction add-on + 3.95% + $0.30 processing
+
+**GiveButter:**
+- No popcorn bidding — requested for 3+ years, 122 votes on Canny, unfulfilled
+- No native mobile app for bidders
+- No live auction support, no paddle raise, no scoreboards
+- Does not collect sales tax on auction items — orgs liable for IRS
+- Donor tip confusion erodes trust
+- Auction is an afterthought in a generalist platform
+
+**OneCause (now Bonterra):**
+- Admin backend is "counterintuitive" and "overwhelming" (G2)
+- No published pricing; 5% platform fee + 4.35% + $0.35 processing (G2/Paybee)
+- No CRM integration beyond Salesforce (G2)
+- Being absorbed into Bonterra all-in-one suite — standalone future uncertain
+- One org spent ~$5K just to get operational
+
+**Handbid:**
+- Native mobile app is their moat — but 25% guest login failure rate reported (G2)
+- Setup is "not intuitive" with "hours of prep" required (G2)
+- WiFi-dependent; system lags under load (G2)
+- Pricing is opaque with surprise fees; "bait and switch" reported (G2)
+- CRM integration: Salesforce 30-min delay, Bloomerang invoice mismatch (Handbid docs)
+- No accounting system integration
+
+### The Gap This Product Fills
+
+No existing product offers all three:
+1. **Auction-specific depth** (purpose-built for bidding workflows, not a donation form with bidding bolted on)
+2. **Seamless multi-CRM data interoperability** (not Salesforce-only, not CSV export, not 30-minute batch sync)
+3. **A la carte modularity** (works with your existing tech stack without forcing platform adoption)
+
+Soapbox Engage comes closest but is locked to Salesforce/Dynamics. ClickBid has Neon/Bloomerang/Salesforce syncs but they're shallow one-directional pushes. The Bonterra/OneCause and Bloomerang/QGiv acquisitions are eliminating the standalone middle ground — creating an opening for a new entrant.
 
 ## Organizational Readiness Impact
 Connect with VP of Customer Success (Meaghan Misener) to discuss the organizational impacts of this sub-goal. Key considerations:
 * **New standalone product** — CS, Support, and Sales need training on a product that exists outside the current Neon Fundraise/CRM interface. This is not a feature toggle; it's a new application.
 * Customer Success needs training on auction setup, troubleshooting bidding issues, and checkout workflows
-* Support team needs knowledge base articles for auction-specific scenarios (FMV questions, outbid notification issues, checkout problems, CRM data transfer troubleshooting)
+* Support team needs knowledge base articles for auction-specific scenarios (FMV questions, outbid notification issues, checkout problems, CRM data transfer troubleshooting). Event-night support is high-stakes and time-sensitive.
 * Professional Services may need to offer auction setup assistance and CRM data binding configuration for the initial Beta cohort
-* Sales team needs positioning guidance: how to sell a standalone auction product to existing Neon customers vs. net-new customers who don't use Neon CRM
+* Sales team needs positioning guidance: how to sell a standalone auction product to existing Neon customers vs. net-new customers who don't use Neon CRM. The pitch is "best-of-breed auction tool that plugs into your stack" — not "another Neon module."
 * Potential impact on event-night support SLA — auctions create time-sensitive, high-stakes support needs during live events
 
 ## GTM Launch Level
@@ -171,24 +233,30 @@ Align with Product Marketing on the level of GTM launch.
 ## GTM Positioning
 
 * **Persona(s):** Ezra (Events Coordinator), Donna (Development Director), Smitha (Executive Director, Small Org)
-* **Problem(s):** Nonprofits running fundraising auctions either use expensive, siloed tools that trap data away from their CRM, or run auctions on paper and spreadsheets — losing donor insights and revenue. No modern auction tool is designed to flow data into existing nonprofit systems.
-* **Solution(s):** A standalone auction platform built for nonprofits, with data interoperability that connects to any CRM — and a first-class experience for Neon One customers.
-* **Product Description:** Neon Auctions is a standalone auction fundraising platform that lets nonprofits run silent auctions — from item catalog to mobile bidding to checkout — with built-in data transfer to their CRM. Purpose-built for nonprofit galas and events, it works with any CRM and provides a streamlined experience for Neon ecosystem customers.
-* **Proof Point(s):** 70% of surveyed nonprofits rated CRM integration as the most important factor in choosing an auction tool. 64% of current auction software users said they'd likely switch to a Neon-offered solution. 50% of auction-holding nonprofits use no dedicated software — a large unserved market. Combined UserVoice demand represents $427K in supporter MRR across 5 related suggestions.
-* **Problem-Oriented Feature(s):** Purpose-built auction catalog (eliminates adapting generic event tools), self-service mobile bidding (eliminates volunteer bid-running and paper bid sheets), integrated checkout (eliminates manual tallying and checkout lines), CRM data transfer (eliminates manual export/import/reconciliation)
+* **Problem(s):** The nonprofit auction market forces a false choice: all-in-one platforms where auctions are an afterthought (no popcorn bidding, confusing guest UX, live-event glitches), or dedicated tools that are powerful but disconnected from the org's CRM and donor records. No modern tool is both auction-deep and integration-ready.
+* **Solution(s):** A standalone, modular auction platform purpose-built for nonprofits with seamless data interoperability — deep on auction workflows, designed to plug into any tech stack, with a first-class Neon ecosystem experience.
+* **Product Description:** Neon Auctions is a standalone auction platform that lets nonprofits run silent auctions — from item catalog to mobile bidding to checkout — with built-in data transfer to their CRM. Purpose-built for auction depth. Designed for tech stack fit. Works with any CRM. Best with Neon.
+* **Proof Point(s):** 70% of surveyed nonprofits rated CRM integration as the most important factor in choosing an auction tool (Neon One survey, n=234). 64% of current auction software users said they'd likely switch to a Neon-offered solution. 50% of auction-holding nonprofits use no dedicated software — priced or complexitied out of the market. Combined UserVoice demand represents $427K in supporter MRR. The #1 G2 complaint across all competitors is setup complexity; #2 is event-night reliability; #3 is CRM integration gaps.
+* **Problem-Oriented Feature(s):**
+  * Simple auction setup (<30 min, no training) — solves the #1 competitor complaint
+  * Reliable event-night bidding and checkout — solves the highest-stakes failure mode
+  * Intuitive mobile bidder UX — solves the "confusing for guests" problem across competitors
+  * CRM data transfer (first-class Neon, general-purpose for others) — solves the data silo problem
+  * Transparent pricing — solves the trust-breaking opacity of OneCause and Handbid
+  * FMV tracking and tax-deductible receipts — solves the compliance gap (GiveButter's missing sales tax, OneCause's limited FMV)
 * **GTM Approach:** [NEEDS PM INPUT]
-* **Benefit(s):** Modern auction tool purpose-built for nonprofits. Auction data flows to your CRM automatically. Faster checkout with digital payments. Bidders participate from their phones. No app download required. Works with any CRM — best with Neon. Lower total cost than enterprise auction platforms.
-* **Benefits in a Nutshell:** The auction platform that sends your donor data where it belongs — your CRM.
+* **Benefit(s):** Purpose-built auction depth without platform lock-in. Data flows to your CRM automatically. Set up in 30 minutes, not hours. Reliable on event night. Bidders participate from their phones without app downloads or login walls. Transparent pricing with no surprise fees. Works with any CRM — best with Neon.
+* **Benefits in a Nutshell:** The auction platform built for depth, designed for fit — runs your auction and sends the data where it belongs.
 * **Use Cases:**
   * **Scenario:** Annual gala with 150 silent auction items (Neon CRM customer)
-    * **Challenge:** Events Coordinator exports 400 attendees from Neon CRM into ClickBid, manages the auction in ClickBid, then spends 3+ hours post-event importing results back into Neon CRM — with 10-15% of records failing to match.
-    * **Solution:** Run the auction in Neon Auctions. After the event, configure the Neon CRM data binding (streamlined one-click setup) and all transactions transfer to constituent records.
-    * **Outcome:** Zero manual data transfer. Complete auction transaction history on constituent records. 3+ hours of reconciliation time eliminated per event.
-  * **Scenario:** Small org ($300K revenue) hosting their first auction fundraiser (no CRM or non-Neon CRM)
-    * **Challenge:** Executive Director can't justify $800-$2,300/year for ClickBid. Runs the auction on paper bid sheets, losing money to checkout chaos and missed bids. Post-event, manually enters winning bids into their CRM one by one.
-    * **Solution:** Use Neon Auctions as a standalone tool. Set up items, share the auction link, attendees bid from their phones. Export auction data via the general-purpose mechanism to import into their CRM.
-    * **Outcome:** Professional mobile auction experience at accessible pricing. Higher revenue from increased bid participation. Structured data export ready for CRM import — and if they ever move to Neon CRM, the integration gets even easier.
-  * **Scenario:** Mid-size org evaluating a CRM switch alongside auction tool consolidation
-    * **Challenge:** Uses OneCause for auctions and a non-Neon CRM. Considering Neon CRM but worried about switching costs and disruption.
-    * **Solution:** Adopt Neon Auctions as a standalone tool first. When ready to switch CRM, the first-class Neon CRM data binding activates seamlessly — no re-implementation.
-    * **Outcome:** Neon Auctions becomes a low-risk entry point into the Neon ecosystem. Auction data that previously required manual transfer now flows automatically, demonstrating Neon platform value before a full CRM migration.
+    * **Challenge:** Events Coordinator exports 400 attendees from Neon CRM into ClickBid, manages the auction, then spends 3+ hours post-event importing results back — with 10-15% of records failing to match. ClickBid costs $795-$2,295/yr on top of Neon.
+    * **Solution:** Run the auction in Neon Auctions. Configure the Neon CRM data binding (streamlined one-click setup). All transactions transfer to constituent records after the event.
+    * **Outcome:** Zero manual data transfer. Complete auction transaction history on constituent records. 3+ hours of reconciliation eliminated. One fewer vendor to manage.
+  * **Scenario:** Small org ($300K revenue) hosting their first auction (no dedicated software)
+    * **Challenge:** Executive Director can't justify $800-$3,000/yr for OneCause or Handbid. Tried GiveButter but hit walls on auction features (no popcorn bidding, confusing navigation). Falls back on paper bid sheets — losing money to checkout chaos, missed bids, and zero donor data capture.
+    * **Solution:** Use Neon Auctions. Set up in under 30 minutes. Share the auction link. Attendees bid from their phones. Export auction data to their CRM via the general-purpose mechanism.
+    * **Outcome:** Professional mobile auction experience at accessible pricing. Higher revenue from increased bid participation. Structured data ready for CRM import — and if they move to Neon CRM, the integration becomes seamless.
+  * **Scenario:** Mid-size org disrupted by the Bonterra/OneCause acquisition
+    * **Challenge:** Used OneCause for auctions and a non-Salesforce CRM. Bonterra acquisition is pushing them toward an all-in-one platform they don't want. OneCause had no CRM integration beyond Salesforce anyway — data was always manually reconciled.
+    * **Solution:** Switch to Neon Auctions as a modular tool that plugs into their existing CRM. No platform lock-in. General-purpose data transfer mechanism works with their current CRM.
+    * **Outcome:** Escape the all-in-one consolidation pressure. Keep their existing tech stack. Get better CRM data transfer than OneCause ever offered. If they evaluate Neon CRM later, the first-class binding is ready.
