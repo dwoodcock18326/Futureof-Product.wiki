@@ -15,9 +15,9 @@ Nonprofits running auction fundraisers face a market where no tool delivers both
 
 | Stakeholder | Opportunity |
 |---|---|
-| **Neon One** | Fill a validated market gap — no competitor offers both auction-specific depth and seamless tech stack integration — creating a new product line and CRM acquisition funnel. (20 words) |
-| **Nonprofit Leadership** | Access a purpose-built auction tool that plugs into their existing tech stack, eliminating the false choice between depth and connectivity. (18 words) |
-| **Nonprofit Staff** | Run auctions with a tool designed specifically for auction workflows — not a donation form with bidding bolted on — where data flows to their systems automatically. (20 words) |
+| **Neon One** | Expand into auction fundraising — a segment where 66% of customers are active but using third-party tools — driving net-new product revenue and reducing ecosystem churn risk. (20 words) |
+| **Nonprofit Leadership** | Raise more from auction events while ensuring donor data feeds back into their fundraising program — without adding another siloed system or replacing their existing tech stack. (20 words) |
+| **Nonprofit Staff** | Spend event night focused on donors and bids instead of fighting checkout chaos, login issues, and post-event data reconciliation that current tools create. (20 words) |
 
 ## User Scenarios
 
