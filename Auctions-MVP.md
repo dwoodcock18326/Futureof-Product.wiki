@@ -21,7 +21,7 @@ Nonprofits running auction fundraisers face a market where no tool delivers both
 
 ## User Scenarios
 
-> Scenarios are ordered by journey phase: Admin Setup (1-7, 22-23) > Event Night Admin (8-10) > Post-Event Admin (11-13) > Bidder Experience (14-20) > System Admin (21).
+> Scenarios are ordered by journey phase: Admin Setup (1-7, 22-23) > Event Night Admin (8-10) > Post-Event Admin (11-13) > Bidder Experience (14-20, 24) > System Admin (21).
 
 | # | User Role | Use Case | Desired Outcome | Why it Matters | Core Need |
 |---|---|---|---|---|---|
@@ -76,8 +76,10 @@ Nonprofits running auction fundraisers face a market where no tool delivers both
   * UC #13 (CRM data transfer) — differentiated, streamlined experience for Neon CRM customers vs. general-purpose mechanism for other CRMs
   * UC #16 (mobile bidding) — works entirely in a mobile browser without app download; clear navigation
   * UC #17 (My Bids) — shows bidders their winning/outbid/bought items and running total spend in real-time
+  * UC #19 (self-checkout) — includes optional donation add-on (UC #24); invoice shows auction items and donation as separate line items
   * UC #22 (branding) — org logo, brand colors, and event banner applied to public-facing pages (catalog, registration, item detail, checkout)
   * UC #23 (communications) — admin configures automated message content, timing, and channel (email/SMS) for each notification type
+  * UC #24 (donation at checkout) — optional donation field during checkout; amount 100% tax-deductible (no FMV offset); clearly separated from auction purchases on receipt
 
 * Are there specific branding and customization requirements?
   * Org logo displayed on all bidder-facing pages (catalog, registration, item detail, checkout, receipts)
@@ -107,6 +109,7 @@ Nonprofits running auction fundraisers face a market where no tool delivers both
   * Payment processing designed as a composable microservice
   * Donor-covered fees option at checkout
   * Buy-it-now items process payment immediately
+  * Donation add-on at checkout — bidder can add an optional gift on top of auction purchases (UC #24); donation amount clearly separated from auction purchases on invoice and receipt for tax purposes
   * Pricing/fee transparency — no hidden fees or surprise charges
   * [NEEDS PM INPUT: Is Neon Pay the required processor, or does the standalone model require payment processor flexibility?]
 
@@ -219,6 +222,7 @@ Nonprofits running auction fundraisers face a market where no tool delivers both
 | Outbid notification > return bid rate (by channel: SMS vs. email) | Measure notification effectiveness as re-engagement driver; compare SMS vs. email performance | Pendo + SQL |
 | Checkout completion rate: invoice generated > payment initiated > payment completed | Measure collection funnel; benchmark against event-night failure complaints across competitors | Pendo funnel + Payment Service |
 | Self-checkout vs. admin-checkout split | Understand bidder self-service adoption | SQL Query |
+| Donation add-on at checkout: % of checkouts that include a donation, avg donation amount, donation revenue as % of total auction revenue | Measure whether checkout donation upsell drives meaningful incremental revenue | SQL Query |
 | Real-time dashboard usage during active auctions: views, time spent, actions taken from dashboard | Measure whether admins rely on the live dashboard during events; informs event-night UX investment | Pendo |
 | "My Bids" bidder engagement: views per bidder per auction, return-to-bid rate after viewing My Bids | Measure whether bid tracking drives re-engagement and additional bidding | Pendo + SQL |
 | Post-event report views: % of completed auctions where admin views the report, avg time to first report view | Measure reporting adoption; informs whether built-in reporting is valued or if admins export to spreadsheets instead | Pendo |
