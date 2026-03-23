@@ -21,7 +21,7 @@ Nonprofits running auction fundraisers face a market where no tool delivers both
 
 ## User Scenarios
 
-> Scenarios are ordered by journey phase: Admin Setup (1-7) > Event Night Admin (8-11) > Post-Event Admin (12-14) > Bidder Experience (15-20) > System Admin (21).
+> Scenarios are ordered by journey phase: Admin Setup (1-7, 22-23) > Event Night Admin (8-10) > Post-Event Admin (11-13) > Bidder Experience (14-20) > System Admin (21).
 
 | # | User Role | Use Case | Desired Outcome | Why it Matters | Core Need |
 |---|---|---|---|---|---|
@@ -46,30 +46,122 @@ Nonprofits running auction fundraisers face a market where no tool delivers both
 | 19 | Alex (Participant) | Check auction status and pay invoice at end of event | See what I've won, review my invoice, and pay from my phone without waiting in a checkout line | Long checkout lines cause donors to leave without paying — directly reducing the org's auction revenue. Self-service mobile checkout lets bidders pay on their own time, from their seat, without standing in line. It also reduces the admin burden on event staff who would otherwise process every transaction manually | I need to view my winning items and pay my invoice from my phone so that I can check out on my own time without standing in line. |
 | 20 | Vanessa (Volunteer) | Check in walk-up attendees and register them as bidders on-site | Register a walk-up guest, assign a bidder number, and have them ready to bid in under 2 minutes | Walk-in attendees are a reality at every gala. If they can't be registered quickly, they either don't bid (lost revenue) or create manual tracking chaos. The volunteer at the check-in table needs a fast, simple flow — they're not a power user and they're handling a line of people | I need to register a walk-up attendee as a bidder on-site quickly so that they can start bidding immediately without a lengthy sign-up process. |
 | 21 | Stella (System Administrator) | Configure auction permissions and CRM data transfer | Control which staff can manage items, process payments, and view reports; configure how auction data flows to the CRM | Nonprofits have different staff with different roles — not everyone should be able to process payments or edit items. And the CRM data transfer setup needs to be straightforward enough that a system admin can configure it without a developer. If permissions are confusing or data transfer requires technical expertise, adoption stalls | I need to assign auction-specific permissions to staff and configure CRM data binding so that the right people have the right access and our donor records stay accurate — without needing a developer. |
+| 22 | Ezra (Events Coordinator) | Customize auction branding — org logo, colors, event banner, and public page appearance | The bidder-facing auction page, registration page, and item detail pages reflect the org's brand — not a generic template | The auction is an extension of the org's identity. Donors expect a polished, branded experience that matches the gala invitation, the event signage, and the org's website. A generic-looking auction page feels unprofessional and erodes donor confidence. Basic branding (logo, color, banner image) is table stakes — every competitor supports this at minimum | I need to add my org's logo, brand colors, and an event banner to the auction pages so that the bidder experience looks like it belongs to my organization, not a third-party tool. |
+| 23 | Ezra (Events Coordinator) | Configure communication settings — outbid notifications, registration confirmations, auction reminders, and post-event emails | Ezra controls what automated messages go out, when, and through which channels (email, SMS) — with the ability to customize content and toggle notifications on/off | Automated communications drive bidder engagement and revenue: outbid notifications bring bidders back, auction-closing reminders create urgency, and registration confirmations set expectations. But if the admin can't control message content, timing, or channels, they can't match their event's tone or avoid over-messaging donors. Communication settings are a core event setup step, not an afterthought | I need to configure what automated messages my bidders receive (outbid alerts, registration confirmation, auction reminders, closing notices, post-event receipt/thank-you), customize their content, and choose delivery channels (email, SMS) so that communications match my event's voice and cadence. |
 
 ## Acceptance Criteria
 
 > Scope these to the MVP. If a requirement isn't needed for the core problem to be solved, move it to Out of Scope / Future Scope.
 
 ### Design
-* Are there specific product-led growth needs? Yes — the bidder-facing auction catalog must be accessible via a public URL (no login required to browse; registration required to bid). Event registration and bidder setup must be a unified flow — one registration experience, not two separate systems (UC #15). The standalone product must have its own admin interface, discoverable post-SSO login. For Neon ecosystem customers, the product should be accessible from within the Neon One product suite navigation. The admin setup flow (UC #1-6) must be completable in under 30 minutes without training — this is a direct competitive differentiator against OneCause and Handbid's steep learning curves. A preview mode (UC #5) must exist so admins can verify the bidder experience before publishing.
-* Are there specific use cases that must be handled in a specific way? Yes — UC #1 (event creation) must be a clear, guided first step — not buried in a multi-tab setup. UC #2 (registration config) must let admins choose what fields to collect and whether to require payment info upfront. UC #3 (item management) must support bulk operations for catalogs with 100+ items. UC #5 (preview) must show the exact bidder experience including catalog, registration, and item detail pages. UC #6 (QR codes) must generate printable display cards — either per-item or as a batch PDF. UC #8 (real-time monitoring) must provide a live dashboard with active bidder count, running revenue, bid activity, and items closing soon — updated in real-time. UC #9 (live paddle) requires a dedicated operator interface for rapid bid entry during live auctions. UC #10 (checkout) must support both admin-driven checkout and bidder self-checkout. UC #11 (post-event report) must show total revenue, items sold/unsold, avg bids per item, checkout completion rate, and top bidders. UC #13 (CRM data transfer) must provide a differentiated, streamlined experience for Neon CRM customers vs. a general-purpose mechanism for other CRMs. UC #16 (mobile bidding) must work entirely in a mobile browser without app download, with clear navigation that avoids the discoverability issues seen in Handbid and GiveButter. UC #17 (My Bids) must show bidders their winning/outbid/bought items and running total spend in real-time.
-* Are there specific mobile responsive requirements? Yes — the bidder-facing experience (catalog browsing, bidding, buy-it-now, My Bids tracker, invoice payment, QR code landing pages) must be fully responsive and optimized for mobile with intuitive navigation. The admin experience (event creation, item management, checkout, live auction operator console, real-time dashboard, reporting) must work on tablet and desktop.
+
+* Are there specific product-led growth needs?
+  * Bidder-facing auction catalog accessible via public URL — no login required to browse; registration required to bid
+  * Event registration and bidder setup as a unified flow — one registration experience, not two systems (UC #15)
+  * Standalone admin interface discoverable post-SSO login; accessible from Neon One product suite navigation for ecosystem customers
+  * Admin setup flow (UC #1-7, 22-23) completable in under 30 minutes without training
+  * Preview mode (UC #5) so admins can verify the bidder experience before publishing
+
+* Are there specific use cases that must be handled in a specific way?
+  * UC #1 (event creation) — clear, guided first step; not buried in a multi-tab setup
+  * UC #2 (registration config) — admin chooses what fields to collect, whether to require payment info upfront, capacity limits, and registration open/close schedule
+  * UC #3 (item management) — must support bulk operations for catalogs with 100+ items (bulk add, bulk edit, image upload)
+  * UC #5 (preview) — shows the exact bidder experience: catalog, registration, item detail pages, and branding
+  * UC #6 (QR codes) — generates printable display cards per-item or as a batch PDF
+  * UC #8 (real-time monitoring) — live dashboard with active bidder count, running revenue, bid activity, and items closing soon; updated in real-time
+  * UC #9 (live paddle) — dedicated operator interface for rapid bid entry with current-bid display and bidder identification
+  * UC #10 (checkout) — supports both admin-driven checkout and bidder self-checkout (UC #19)
+  * UC #11 (post-event report) — total revenue, items sold/unsold, avg bids per item, checkout completion rate, top bidders
+  * UC #13 (CRM data transfer) — differentiated, streamlined experience for Neon CRM customers vs. general-purpose mechanism for other CRMs
+  * UC #16 (mobile bidding) — works entirely in a mobile browser without app download; clear navigation
+  * UC #17 (My Bids) — shows bidders their winning/outbid/bought items and running total spend in real-time
+  * UC #22 (branding) — org logo, brand colors, and event banner applied to public-facing pages (catalog, registration, item detail, checkout)
+  * UC #23 (communications) — admin configures automated message content, timing, and channel (email/SMS) for each notification type
+
+* Are there specific branding and customization requirements?
+  * Org logo displayed on all bidder-facing pages (catalog, registration, item detail, checkout, receipts)
+  * Brand color applied to the auction page theme (primary color at minimum; MVP does not require full white-label/custom domain)
+  * Event banner image on the auction landing page
+  * Org name and event name in the browser tab/title and social sharing metadata (Open Graph)
+  * Preview mode (UC #5) must reflect branding so admins can verify appearance before publishing
+
+* Are there specific communication and notification requirements?
+  * **Registration confirmation** — email sent automatically upon registration; includes event details, auction link, and bidder number
+  * **Outbid notification** — SMS and email sent within 30 seconds when a bidder is outbid; includes item name, current bid, and direct link to the item's bid page
+  * **Auction reminder** — configurable email/SMS reminder before auction opens and before auction closes (e.g., "15 minutes until close")
+  * **Winning notification** — email/SMS sent when auction closes informing bidder of items won and checkout link
+  * **Post-event receipt** — email with FMV, purchase price, and tax-deductible amount per item (UC #12)
+  * **Admin controls** — Ezra can toggle each notification type on/off, choose channel (email, SMS, or both), and customize message content (UC #23)
+  * **Unsubscribe/opt-out** — bidders can opt out of SMS notifications at registration or at any time; email notifications must include unsubscribe link (CAN-SPAM compliance)
+  * [NEEDS PM INPUT: Should there be a post-event thank-you message separate from the receipt? Should admins be able to schedule custom one-off messages to all bidders?]
+
+* Are there specific mobile responsive requirements?
+  * Bidder-facing experience (catalog, bidding, buy-it-now, My Bids, invoice payment, QR code landing pages) — fully responsive and optimized for mobile
+  * Admin experience (event creation, item management, checkout, live auction operator console, real-time dashboard, reporting) — tablet and desktop
 
 ### Technical, Compliance, and Performance
-* Are there specific payment solution needs? Yes — checkout must support credit/debit card payments. Payment processing architecture should be designed as a composable service. Donor-covered fees option should be available at checkout. Buy-it-now items must process payment immediately. Pricing/fee transparency is critical — OneCause and Handbid lose trust through opaque pricing and surprise fees (G2). [NEEDS PM INPUT: Is Neon Pay the required processor, or does the standalone model require payment processor flexibility?]
-* Are there any compliance requirements? Yes — Fair Market Value (FMV) must be tracked per item and tax-deductible amounts (bid minus FMV) must be calculated and displayed on receipts per IRS requirements (rated Critical by 19 UserVoice supporters). GiveButter does not collect sales tax on auction items, making orgs liable — we must not repeat this gap. ADA/WCAG compliance for the bidder-facing experience. GDPR-compliant data handling for bidder PII.
-* Are there any performance requirements? Yes — bid placement must confirm in under 2 seconds. Outbid notifications (SMS and email) must deliver within 30 seconds. The catalog must load in under 3 seconds on a 4G mobile connection with up to 200 items. Live paddle bid entry must reflect in under 1 second for the operator and display screens. Popcorn bidding timer extensions must trigger reliably without race conditions. Event-night reliability is non-negotiable — competitors lose customers over live-event failures (QGiv: "long lines, lost bids, upset attendees"; Handbid: WiFi-dependent lag under load).
-* Are there any specific partnership/integration requirements? Yes — the platform must provide data interoperability mechanisms that allow auction data (contacts, transactions, item details) to transfer to external CRM systems. A first-class, streamlined integration for Neon CRM products should provide a differentiated experience (e.g., pre-built mapping, one-click setup). A general-purpose mechanism (e.g., API, webhooks, structured export) must exist for non-Neon CRMs. Architecture team defines the specific mechanism; this sub-goal specifies the requirement that data must be transferable. The AI service is a separate microservice that the auction platform can consume — the interface must be designed for composability.
-* Is this behind a feature flag? Yes (Level 2/3 by default).
-* Is this part of BETA? Yes — initial release as Beta to gather feedback from early adopters before GA.
+
+* Are there specific payment solution needs?
+  * Checkout must support credit/debit card payments
+  * Payment processing designed as a composable microservice
+  * Donor-covered fees option at checkout
+  * Buy-it-now items process payment immediately
+  * Pricing/fee transparency — no hidden fees or surprise charges
+  * [NEEDS PM INPUT: Is Neon Pay the required processor, or does the standalone model require payment processor flexibility?]
+
+* Are there any compliance requirements?
+  * Fair Market Value (FMV) tracked per item; tax-deductible amounts (bid minus FMV) calculated and displayed on receipts per IRS requirements
+  * ADA/WCAG compliance for bidder-facing experience
+  * GDPR-compliant data handling for bidder PII
+  * CAN-SPAM compliance for email notifications (unsubscribe link required)
+  * SMS opt-in/opt-out compliance (TCPA)
+
+* Are there any performance requirements?
+  * Bid placement confirmed in under 2 seconds
+  * Outbid notifications (SMS and email) delivered within 30 seconds
+  * Catalog loads in under 3 seconds on 4G mobile with up to 200 items
+  * Live paddle bid entry reflects in under 1 second for operator and display screens
+  * Popcorn bidding timer extensions trigger reliably without race conditions
+  * Event-night reliability is non-negotiable — the highest-stakes quality requirement
+
+* Are there any specific partnership/integration requirements?
+  * Data interoperability mechanisms for auction data (contacts, transactions, item details) to transfer to external CRM systems
+  * First-class Neon CRM integration — streamlined experience (e.g., pre-built mapping, one-click setup)
+  * General-purpose mechanism for non-Neon CRMs (e.g., API, webhooks, structured export)
+  * Architecture team defines the specific mechanism; sub-goal specifies the requirement that data must be transferable
+  * AI service is a separate microservice consumed via a defined service interface — not tightly coupled to a specific AI provider
+
+* Is this behind a feature flag?
+  * Yes (Level 2/3 by default)
+
+* Is this part of BETA?
+  * Yes — initial release as Beta to gather feedback from early adopters before GA
 
 ### Architecture
-* **Standalone application** — not embedded within Neon Fundraise or any existing Neon product. Own admin interface, own data store, own URL. This is the "a la carte" model that doesn't exist in the market today.
-* **Microservices architecture** — auction core, payment processing, notifications, AI services, and data sync are separate, composable services. Each service can evolve independently.
-* **Neon One SSO** — authentication through existing Neon One identity infrastructure. Users log in with their Neon One credentials.
-* **Data interoperability** — the platform must expose mechanisms for data to flow to external systems. The specific mechanism (API, webhooks, event bus, etc.) is an architecture team decision, but the sub-goal requires: (a) a first-class Neon CRM data binding that is easier/faster to configure than the general path, and (b) a general-purpose mechanism that enables any CRM to receive auction data. This two-tier model is the core differentiator — no competitor offers both auction depth and seamless multi-CRM connectivity.
-* **AI service consumption** — the platform must be designed to consume external AI services (e.g., item description generation, image processing) via a defined service interface, not tightly coupled to a specific AI provider.
+
+* **Standalone application**
+  * Not embedded within Neon Fundraise or any existing Neon product
+  * Own admin interface, own data store, own URL
+  * This is the "a la carte" model that doesn't exist in the market today
+
+* **Microservices architecture**
+  * Auction core, payment processing, notifications, AI services, and data sync are separate, composable services
+  * Each service can evolve independently
+  * Notification service handles email and SMS delivery, template management, and channel routing
+
+* **Neon One SSO**
+  * Authentication through existing Neon One identity infrastructure
+  * Users log in with their Neon One credentials
+
+* **Data interoperability**
+  * Platform exposes mechanisms for data to flow to external systems
+  * Specific mechanism (API, webhooks, event bus, etc.) is an architecture team decision
+  * Sub-goal requires: (a) first-class Neon CRM data binding that is easier/faster than the general path, and (b) general-purpose mechanism for any CRM
+  * Two-tier model is the core differentiator
+
+* **AI service consumption**
+  * Platform designed to consume external AI services via a defined service interface
+  * Not tightly coupled to a specific AI provider
 
 ## AI Evaluation
 * [Link to AI Evaluation] [NEEDS PM INPUT]
