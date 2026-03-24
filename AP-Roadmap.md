@@ -2,9 +2,9 @@
 
 ## Context
 
-Arts People is a legacy ticketing, patron management, and box office platform serving nonprofit performing arts organizations. The app runs on a PHP backend with URLs like `arts-people.com/index.php?actions=42&p=115` and Angular-based admin pages at `arts-people.com/admin/app/#/...`. The UI is dated — form-heavy layouts, minimal responsiveness, and workflows that frequently require support team intervention on behalf of customers. Neon Pay is the integrated payment processor, with in-person terminal/chip reader support currently in development.
+Arts People is a legacy ticketing, patron management, and box office platform serving nonprofit performing arts organizations. The app runs on a PHP backend with URLs like `arts-people.com/index.php?actions=42&p=115` and Angular-based admin pages at `arts-people.com/admin/app/#/...`. The UI is dated — form-heavy layouts, minimal responsiveness, and workflows that frequently require support team intervention on behalf of customers. Neon Pay is the integrated payment processor; in-person terminal/chip reader support is already being built separately and is not included here.
 
-This roadmap is informed by **317 open UserVoice suggestions** in the Arts People forum (946000), cross-referenced with the broader Neon CRM feedback (3,100+ open suggestions where many relate to shared infrastructure like events, forms, and payments), and Pendo page instrumentation across 54+ Arts People pages. The roadmap prioritizes work that dev teams can "vibe-code" — meaning projects where AI-assisted development can move fast because the problem space is well-defined, the UX patterns are common, and the backend logic is straightforward.
+This roadmap is informed by **317 open UserVoice suggestions** in the Arts People forum (946000), cross-referenced with the broader Neon CRM feedback (3,100+ open suggestions where many relate to shared infrastructure like events, forms, and payments), and Pendo page instrumentation across 54+ Arts People pages. Items already completed (post-performance emails, ticket add-ons, conditional event forms, event occurrence reminders, etc.) have been removed. The roadmap prioritizes work that dev teams can "vibe-code" — meaning projects where AI-assisted development can move fast because the problem space is well-defined, the UX patterns are common, and the backend logic is straightforward.
 
 ---
 
@@ -29,8 +29,8 @@ Check-in at the door is a pain point that generates support tickets and delays. 
 
 ---
 
-## Phase 2: Box Office & Sales Modernization (Months 3-6)
-*Goal: Make the daily box office workflow faster and less error-prone, especially as Neon Pay terminals come online.*
+## Phase 2: Box Office & Sales Modernization (Months 3-5)
+*Goal: Make the daily box office workflow faster and less error-prone.*
 
 ### 2.1 — Box Office Sales Screen Redesign
 **Supporter signal:** Prevent show from box office sale (34), login verification removal (26), show name for publication on screen (1), collapsible flex pass lists (3), HTML cleanup (2) = 66 combined
@@ -38,13 +38,7 @@ Check-in at the door is a pain point that generates support tickets and delays. 
 
 The box office sales screen (visible in the screenshots) is the most-used page in Arts People and it shows its age. The patron lookup is on the left, show/seat selection on the right, with no responsive layout and dense form fields. With Neon Pay chip readers coming online, this screen needs to support a fluid POS-like flow: patron lookup → show selection → seat picking → payment (card tap/insert) → ticket print/email, all without page reloads. Key improvements: ability to prevent specific shows from appearing in box office (34 supporters), removing the disruptive login re-verification (26 supporters), and cleaning up stray HTML artifacts. This is the centerpiece of the Arts People experience and modernizing it will have outsized impact on daily operations. Vibe-coding works here because POS patterns are well-established — the challenge is working within the existing PHP/jQuery architecture or progressively migrating to a SPA panel.
 
-### 2.2 — Neon Pay Terminal Integration for In-Person Sales
-**Supporter signal:** Credit card swipers for tablets/mobile (209 supporters cross-product), update credit card reader (1)
-**Context:** Terminal/chip reader work is already in progress
-
-This is already underway but deserves roadmap placement because it's the bridge between the box office redesign and real-world usability. The integration needs to support: tap-to-pay, chip insert, and contactless payments through the redesigned box office flow. A test/dummy card mode (143 cross-product supporters) should be included so theaters can train staff without processing real transactions. The terminal SDK integration is well-suited to vibe-coding since Neon Pay already has API documentation and the payment flow is a standard request/response pattern.
-
-### 2.3 — Door Sales & Day-Of Operations
+### 2.2 — Door Sales & Day-Of Operations
 **Supporter signal:** Door Sales (2), Day tickets for festivals (1), registration close time on day of event (related cross-product: 74 supporters)
 **Page:** `index.php?actions=10025&p=311` (Door Sales 2)
 
@@ -52,7 +46,7 @@ Door sales need a simplified, speed-optimized interface for day-of-show operatio
 
 ---
 
-## Phase 3: Ticketing Features & Flexibility (Months 4-7)
+## Phase 3: Ticketing Features & Flexibility (Months 4-6)
 *Goal: Give theaters the ticket type and pricing flexibility they need without custom workarounds.*
 
 ### 3.1 — Ticket Type Limits & Access Controls
@@ -60,10 +54,10 @@ Door sales need a simplified, speed-optimized interface for day-of-show operatio
 
 Theaters need per-ticket-type quantity limits (e.g., max 50 student tickets per performance), the ability to hide certain ticket types until a code is entered, and time-based visibility rules. These are all configuration-level features that don't require new data models — they add constraint fields to existing ticket type setup. This is classic vibe-coding: well-defined business rules, existing data structures, and UI that's mostly form fields and validation logic.
 
-### 3.2 — Raffle Tickets & Add-Ons
-**Supporter signal:** Raffle tickets (32), Ticket Add-Ons (2), Add-On Ticket Pricing (2) = 36 combined
+### 3.2 — Raffle Tickets
+**Supporter signal:** Raffle tickets (32)
 
-Nonprofits frequently run raffles alongside performances and currently have no native way to sell raffle tickets through Arts People. They also want add-on items (parking, dinner, program book) attached to ticket purchases. Both features extend the existing cart/order model with a non-seated item type. Raffle tickets in particular are high-value for nonprofit fundraising events and the implementation is straightforward: a ticket type that doesn't require a seat, with quantity tracking and a drawing/winner mechanism.
+Nonprofits frequently run raffles alongside performances and currently have no native way to sell raffle tickets through Arts People. This extends the existing cart/order model with a non-seated item type. Raffle tickets are high-value for nonprofit fundraising events and the implementation is straightforward: a ticket type that doesn't require a seat, with quantity tracking and a drawing/winner mechanism. *(Note: ticket add-ons for next-gen events have already been shipped.)*
 
 ### 3.3 — Subscription & Season Package Improvements
 **Supporter signal:** Subscriptions (8), rolling expiration (3), custom questions on subscription (5), subscription package on tickets (3), mobile full season fix (1), alternate plans (1), performance series restrictions (2) = 23 combined
@@ -73,28 +67,30 @@ Season subscriptions are core to performing arts organizations but the current s
 
 ---
 
-## Phase 4: Communications & Automation (Months 5-8)
+## Phase 4: Communications & Automation (Months 5-7)
 *Goal: Reduce manual email work and enable automated patron communications.*
 
-### 4.1 — Automatic Post-Performance Emails
-**Supporter signal:** 76 supporters (#1 Arts People request), post-show email for attendees (1) = 77 combined
+*(Note: Automatic post-performance emails and event occurrence reminders have already been shipped and are not included here.)*
 
-This is the single highest-voted Arts People feature request. Theaters want to automatically email patrons after a performance — thank you notes, surveys, donation asks, or next-show promotions. Currently there is no trigger-based email system tied to performance dates. The implementation requires: a cron/scheduler that fires after a performance's end time, a template system with patron and show tokens, and attendance-aware targeting (only email people who actually attended, not no-shows). This is excellent vibe-coding work: the email infrastructure exists in the platform, the patron-performance attendance data exists in check-in records, and the template/token pattern is established.
-
-### 4.2 — Abandoned Cart Recovery
+### 4.1 — Abandoned Cart Recovery
 **Supporter signal:** 8 supporters
 
 Patrons who add tickets to their cart but don't complete purchase represent lost revenue. An automated abandoned cart email (sent 1-2 hours after cart abandonment) with a link back to complete the purchase is a proven e-commerce pattern. The cart data already exists server-side; this feature adds a scheduled job to detect stale carts and trigger an email. Simple, high-ROI, and well-suited to AI-assisted development.
 
-### 4.3 — Marketing List Auto-Population
+### 4.2 — Marketing List Auto-Population
 **Supporter signal:** Add to Marketing List Automatically with Sale (6), show publication date honoring (6)
 **Page:** Marketing lists page (`actions=3&p=116`)
 
 Currently, staff must manually add buyers to marketing lists. Auto-populating lists based on purchase behavior (bought tickets to Show X → add to Show X marketing list) eliminates a tedious manual step and ensures communications reach the right audience. The marketing list infrastructure exists; this adds trigger rules.
 
+### 4.3 — Ticket Transfer Between Patrons
+**Supporter signal:** Transfer tickets (7), transfer tickets from one patron to another (7) = 14 combined
+
+A frequently requested workflow that currently requires support intervention. Patrons should be able to transfer their tickets to another person (by email) through the patron portal — updating the attendee record, sending a confirmation to both parties, and generating new ticket PDFs/QR codes for the recipient. This is a self-service feature that directly reduces support calls and is a standard e-commerce pattern (think Ticketmaster transfers).
+
 ---
 
-## Phase 5: Reporting & Analytics Modernization (Months 6-9)
+## Phase 5: Reporting & Analytics Modernization (Months 6-8)
 *Goal: Make reporting self-service so theaters stop asking support to pull data for them.*
 
 ### 5.1 — Cross-Show Patron Activity Reports
@@ -111,7 +107,7 @@ The dashboard page needs widgets that surface key metrics at a glance: today's s
 
 ---
 
-## Phase 6: Platform & UX Foundation (Months 7-12)
+## Phase 6: Platform & UX Foundation (Months 7-10)
 *Goal: Address the underlying UX debt that makes everything else harder.*
 
 ### 6.1 — Mobile-Responsive Admin Interface
@@ -140,27 +136,38 @@ Arts People and Neon CRM are sibling products but patron data doesn't flow seaml
 | 1.2 | Patron Ticket History | Month 1-2 | Support ticket reduction | Very High — read-only views |
 | 1.3 | Check-in & Scanning | Month 2-3 | Door speed, volunteer enablement | High — mobile UI + permissions |
 | 2.1 | Box Office Redesign | Month 3-5 | Staff efficiency | Medium — complex existing page |
-| 2.2 | Neon Pay Terminals | Month 3-5 | Payment modernization | High — API integration |
-| 2.3 | Door Sales Streamline | Month 5-6 | Day-of speed | High — simplified flow |
+| 2.2 | Door Sales Streamline | Month 4-5 | Day-of speed | High — simplified flow |
 | 3.1 | Ticket Limits & Access | Month 4-5 | Feature gap closure | Very High — config fields |
-| 3.2 | Raffle & Add-Ons | Month 5-6 | Revenue per event | High — new item type |
-| 3.3 | Subscription Fixes | Month 6-7 | Subscriber retention | Medium — multiple touch points |
-| 4.1 | Post-Performance Emails | Month 5-6 | Patron engagement | Very High — cron + templates |
-| 4.2 | Abandoned Cart | Month 6-7 | Revenue recovery | Very High — standard pattern |
-| 4.3 | Marketing Auto-Lists | Month 7-8 | Staff time savings | High — trigger rules |
+| 3.2 | Raffle Tickets | Month 5-6 | Revenue per event | High — new item type |
+| 3.3 | Subscription Fixes | Month 5-6 | Subscriber retention | Medium — multiple touch points |
+| 4.1 | Abandoned Cart | Month 5-6 | Revenue recovery | Very High — standard pattern |
+| 4.2 | Marketing Auto-Lists | Month 6-7 | Staff time savings | High — trigger rules |
+| 4.3 | Ticket Transfers | Month 6-7 | Support ticket reduction | High — standard pattern |
 | 5.1 | Cross-Show Reports | Month 6-8 | Analytics self-service | Medium — report builder extension |
-| 5.2 | Dashboard Widgets | Month 8-9 | At-a-glance insights | High — widget components |
-| 6.1 | Mobile Responsive | Month 7-12 | Tablet/mobile usability | Medium — incremental CSS |
-| 6.2 | Public Pages Refresh | Month 9-12 | Patron conversion rates | Medium — frontend heavy |
-| 6.3 | CRM Sync | Month 10-12 | Data unification | High — API plumbing |
+| 5.2 | Dashboard Widgets | Month 7-8 | At-a-glance insights | High — widget components |
+| 6.1 | Mobile Responsive | Month 7-10 | Tablet/mobile usability | Medium — incremental CSS |
+| 6.2 | Public Pages Refresh | Month 8-10 | Patron conversion rates | Medium — frontend heavy |
+| 6.3 | CRM Sync | Month 9-10 | Data unification | High — API plumbing |
+
+---
+
+## Already Shipped (Removed from Roadmap)
+These items were in the original roadmap but have already been completed:
+- **Automatic Post-Performance Emails** (76 supporters) — shipped
+- **Ticket Add-Ons for Next-Gen Events** (3 supporters) — shipped
+- **Conditional logic for event forms** (2 supporters) — shipped
+- **Event occurrence reminders** (3 supporters) — shipped
+- **Option to turn off Remaining Tickets in Next Gen Events** (3 supporters) — shipped
+- **QR code button in email** (1 supporter) — shipped
+- **Neon Pay Terminal Integration** — actively being built, separate workstream
 
 ---
 
 ## Verification / How to Validate
 
 - **Phase 1 items:** Measure support ticket volume for exchanges, order lookups, and check-in issues before/after launch
-- **Phase 2 items:** Time box office transactions end-to-end; measure terminal payment success rates
+- **Phase 2 items:** Time box office transactions end-to-end; measure day-of door throughput
 - **Phase 3 items:** Count theaters using ticket limits, raffle tickets, and subscription features post-launch
-- **Phase 4 items:** Track automated email sends, abandoned cart recovery revenue, and marketing list growth
+- **Phase 4 items:** Track abandoned cart recovery revenue, marketing list growth, and transfer-related support tickets
 - **Phase 5 items:** Monitor report builder usage and support requests for custom data pulls
 - **Phase 6 items:** Track mobile/tablet session share and patron-facing conversion rates
